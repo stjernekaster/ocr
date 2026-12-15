@@ -1,0 +1,595 @@
+---
+interface Props {
+  group: 1 | 2 | 3;
+}
+
+const { group } = Astro.props;
+const imagePaths = Array.from(
+  { length: 6 },
+  (_, index) =>
+    `/school_projects/city_slang/gallery_imgs/g${group}_${index + 1}.png`,
+);
+const mediaPaths = imagePaths.map((path, index) =>
+  group === 3 && index === 3 ? path.replace(/\.png$/, ".mp4") : path,
+);
+---
+
+<div class:list={["gallery-view", `gallery-group-${group}`]} data-gallery>
+  <div class="gallery-main">
+    <button
+      class="gallery-arrow gallery-arrow-left"
+      type="button"
+      data-gallery-previous
+      aria-label="Forrige billede"
+    >
+      <div class="arrow-indicator">
+        <h2
+          style="margin-right: 35%; font-family: 'Times New Roman', Times, serif; font-weight: 600; font-size: 24px;"
+        >
+          〈
+        </h2>
+      </div>
+    </button>
+    <button
+      class="gallery-image-button"
+      type="button"
+      data-gallery-open
+      aria-label="Åbn stort billede"
+    >
+      <img
+        class="gallery-current is-visible"
+        src={imagePaths[0]}
+        data-gallery-main
+        data-gallery-source={imagePaths[0]}
+        alt=""
+        loading="lazy"
+      />
+      <img
+        class="gallery-overlay"
+        src={imagePaths[1]}
+        data-gallery-overlay
+        aria-hidden="true"
+        alt=""
+        loading="lazy"
+      />
+    </button>
+    {
+      group === 3 && (
+        <video
+          class="gallery-video"
+          data-gallery-video-player
+          controls
+          autoplay
+          playsinline
+          preload="metadata"
+          hidden
+        />
+      )
+    }
+    <button
+      class="gallery-arrow gallery-arrow-right"
+      type="button"
+      data-gallery-next
+      aria-label="Næste billede"
+    >
+      <div class="arrow-indicator">
+        <h2
+          style="margin-left: 35%; font-family: 'Times New Roman', Times, serif; font-weight: 600; font-size: 24px;"
+        >
+          〈
+        </h2>
+      </div>
+    </button>
+  </div>
+  <div class="gallery-thumbnails" role="group" aria-label="Vælg et billede">
+    {
+      imagePaths.slice(1).map((src, index) => (
+        <button
+          class="gallery-thumbnail"
+          type="button"
+          data-gallery-thumbnail
+          data-gallery-source={mediaPaths[index + 1]}
+          data-gallery-video={group === 3 && index === 2 ? "true" : undefined}
+          aria-label={`Vis ${group === 3 && index === 2 ? "video" : "billede"} ${index + 2}`}
+        >
+          <img
+            class="gallery-thumbnail-image"
+            src={group === 3 && index === 2 ? undefined : src}
+            alt=""
+            loading="lazy"
+            hidden={group === 3 && index === 2}
+          />
+          {group === 3 && (
+            <video
+              class="gallery-thumbnail-video"
+              src={index === 2 ? mediaPaths[index + 1] : undefined}
+              muted
+              playsinline
+              preload="metadata"
+              hidden={index !== 2}
+              aria-hidden="true"
+            />
+          )}
+        </button>
+      ))
+    }
+  </div>
+  <dialog
+    class="gallery-lightbox"
+    data-gallery-lightbox
+    aria-label="Forstørret billede"
+  >
+    <button
+      class="gallery-lightbox-close"
+      type="button"
+      aria-label="Luk billede"
+    >
+      ×
+    </button>
+    <img class="gallery-lightbox-image" data-gallery-lightbox-image alt="" />
+  </dialog>
+</div>
+
+<script>
+  document
+    .querySelectorAll<HTMLElement>("[data-gallery]")
+    .forEach((gallery) => {
+      const mainImage = gallery.querySelector<HTMLImageElement>(
+        "[data-gallery-main]",
+      );
+      const overlayImage = gallery.querySelector<HTMLImageElement>(
+        "[data-gallery-overlay]",
+      );
+      const previousButton = gallery.querySelector<HTMLButtonElement>(
+        "[data-gallery-previous]",
+      );
+      const nextButton = gallery.querySelector<HTMLButtonElement>(
+        "[data-gallery-next]",
+      );
+      const thumbnails = Array.from(
+        gallery.querySelectorAll<HTMLButtonElement>("[data-gallery-thumbnail]"),
+      );
+      const thumbnailImages = thumbnails.map((thumbnail) => {
+        const image = thumbnail.querySelector<HTMLImageElement>(
+          ".gallery-thumbnail-image",
+        );
+        if (!image) {
+          throw new Error("Gallery thumbnail is missing its image.");
+        }
+        return image;
+      });
+      const thumbnailVideos = thumbnails.map((thumbnail) =>
+        thumbnail.querySelector<HTMLVideoElement>(".gallery-thumbnail-video"),
+      );
+      const openButton = gallery.querySelector<HTMLButtonElement>(
+        "[data-gallery-open]",
+      );
+      const lightbox = gallery.querySelector<HTMLDialogElement>(
+        "[data-gallery-lightbox]",
+      );
+      const lightboxImage = gallery.querySelector<HTMLImageElement>(
+        "[data-gallery-lightbox-image]",
+      );
+      const videoPlayer = gallery.querySelector<HTMLVideoElement>(
+        "[data-gallery-video-player]",
+      );
+      const mediaSources = [
+        mainImage?.dataset.gallerySource,
+        ...thumbnails.map((thumbnail) => thumbnail.dataset.gallerySource),
+      ].filter((source): source is string => source !== undefined);
+
+      if (
+        !mainImage ||
+        !overlayImage ||
+        !previousButton ||
+        !nextButton ||
+        !openButton ||
+        !lightbox ||
+        !lightboxImage ||
+        mediaSources.length !== thumbnails.length + 1
+      ) {
+        throw new Error(
+          "GalleryView is missing its image, lightbox, or navigation controls.",
+        );
+      }
+
+      let currentIndex = 0;
+      let visibleImage = mainImage;
+      let hiddenImage = overlayImage;
+      let isTransitioning = false;
+
+      const loadVideo = (video: HTMLVideoElement, source: string) =>
+        new Promise<void>((resolve, reject) => {
+          const cleanUp = () => {
+            video.removeEventListener("loadedmetadata", onLoaded);
+            video.removeEventListener("error", onError);
+          };
+          const onLoaded = () => {
+            cleanUp();
+            resolve();
+          };
+          const onError = () => {
+            cleanUp();
+            reject(new Error(`Unable to load gallery video: ${source}`));
+          };
+
+          video.addEventListener("loadedmetadata", onLoaded, { once: true });
+          video.addEventListener("error", onError, { once: true });
+          video.src = source;
+          video.load();
+        });
+
+      const updateThumbnails = () => {
+        thumbnails.forEach((thumbnail, index) => {
+          const thumbnailIndex =
+            (currentIndex + index + 1) % mediaSources.length;
+          const source = mediaSources[thumbnailIndex];
+          const isVideo = source.endsWith(".mp4");
+
+          thumbnail.dataset.gallerySource = source;
+          thumbnail.toggleAttribute("data-gallery-video", isVideo);
+          thumbnail.setAttribute(
+            "aria-label",
+            `Vis ${isVideo ? "video" : "billede"} ${thumbnailIndex + 1}`,
+          );
+
+          if (isVideo) {
+            const video = thumbnailVideos[index];
+            if (!video) {
+              throw new Error("Gallery video thumbnail is missing its video.");
+            }
+            thumbnailImages[index].hidden = true;
+            thumbnailImages[index].removeAttribute("src");
+            video.hidden = false;
+            video.src = source;
+            video.load();
+          } else {
+            const video = thumbnailVideos[index];
+            if (video) {
+              video.pause();
+              video.hidden = true;
+              video.removeAttribute("src");
+              video.load();
+            }
+            thumbnailImages[index].hidden = false;
+            thumbnailImages[index].src = source;
+          }
+        });
+      };
+
+      const updateGallery = async (nextIndex: number) => {
+        const source = mediaSources[nextIndex];
+        const isVideo = source.endsWith(".mp4");
+        let activeVideo: HTMLVideoElement | null = null;
+
+        try {
+          if (isVideo) {
+            if (!videoPlayer) {
+              throw new Error("Gallery video player is missing.");
+            }
+            activeVideo = videoPlayer;
+            await loadVideo(activeVideo, source);
+          } else {
+            if (videoPlayer && !videoPlayer.hidden) {
+              videoPlayer.pause();
+              videoPlayer.classList.remove("is-visible");
+              videoPlayer.hidden = true;
+              videoPlayer.removeAttribute("src");
+              videoPlayer.load();
+            }
+            hiddenImage.src = source;
+            await hiddenImage.decode();
+          }
+        } catch (error) {
+          isTransitioning = false;
+          throw error;
+        }
+
+        currentIndex = nextIndex;
+        updateThumbnails();
+
+        if (activeVideo) {
+          visibleImage.classList.remove("is-visible");
+          hiddenImage.classList.remove("is-visible");
+          activeVideo.hidden = false;
+          activeVideo.classList.add("is-visible");
+        } else {
+          hiddenImage.classList.add("is-visible");
+          visibleImage.classList.remove("is-visible");
+        }
+
+        const transitionDuration = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches
+          ? 0
+          : 300;
+        await new Promise<void>((resolve) =>
+          window.setTimeout(resolve, transitionDuration),
+        );
+
+        if (!activeVideo) {
+          [visibleImage, hiddenImage] = [hiddenImage, visibleImage];
+        }
+        isTransitioning = false;
+      };
+
+      const moveToIndex = (nextIndex: number) => {
+        if (isTransitioning) return;
+        if (nextIndex < 0 || nextIndex >= mediaSources.length) {
+          throw new Error("Gallery media index is out of range.");
+        }
+        if (nextIndex === currentIndex) return;
+
+        isTransitioning = true;
+        void updateGallery(nextIndex);
+      };
+
+      const moveGallery = (direction: -1 | 1) => {
+        const nextIndex =
+          (currentIndex + direction + mediaSources.length) %
+          mediaSources.length;
+        moveToIndex(nextIndex);
+      };
+
+      previousButton.addEventListener("click", () => moveGallery(-1));
+      nextButton.addEventListener("click", () => moveGallery(1));
+      thumbnails.forEach((thumbnail) => {
+        thumbnail.addEventListener("click", () => {
+          const source = thumbnail.dataset.gallerySource;
+          if (!source) {
+            throw new Error("Gallery thumbnail is missing its source.");
+          }
+          const nextIndex = mediaSources.indexOf(source);
+          if (nextIndex < 0) {
+            throw new Error("Gallery thumbnail source is not in this gallery.");
+          }
+          moveToIndex(nextIndex);
+        });
+      });
+      openButton.addEventListener("click", () => {
+        lightboxImage.src = mediaSources[currentIndex];
+        lightboxImage.alt = `Billede ${currentIndex + 1} i galleriet`;
+        lightbox.showModal();
+      });
+      lightbox.addEventListener("click", () => lightbox.close());
+
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        window.setInterval(() => {
+          if (document.hidden || isTransitioning) return;
+          moveGallery(1);
+        }, 5000);
+      }
+    });
+</script>
+
+<style>
+  .gallery-view {
+    width: 100%;
+    justify-self: stretch;
+  }
+
+  .gallery-main {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .gallery-image-button {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+  }
+
+  .gallery-video {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    object-fit: cover;
+    transition: opacity 300ms ease-in-out;
+  }
+
+  .gallery-video.is-visible {
+    opacity: 1;
+  }
+
+  .gallery-image-button:focus-visible,
+  .gallery-thumbnail:focus-visible,
+  .gallery-lightbox-close:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  .gallery-main,
+  .gallery-thumbnails img {
+    border: 1px solid #ccc;
+  }
+
+  .gallery-main .gallery-current,
+  .gallery-main .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    object-fit: cover;
+    transition: opacity 300ms ease-in-out;
+  }
+
+  .gallery-main .gallery-current.is-visible,
+  .gallery-main .gallery-overlay.is-visible {
+    opacity: 1;
+  }
+
+  .gallery-group-2 .gallery-current,
+  .gallery-group-2 .gallery-overlay {
+    object-fit: contain;
+  }
+
+  .gallery-arrow {
+    position: absolute;
+    top: 55%;
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    transform: translateY(-50%);
+  }
+
+  .arrow-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    opacity: 1;
+    border: 2px solid black;
+    border-radius: 50%;
+    transition: opacity 0.4s;
+    background-color: white;
+  }
+
+  .arrow-indicator h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .gallery-arrow-left {
+    left: -50px;
+  }
+
+  .gallery-arrow-right {
+    right: -50px;
+  }
+
+  .gallery-arrow-right h2 {
+    transform: rotate(180deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-main .gallery-current,
+    .gallery-main .gallery-overlay,
+    .gallery-video {
+      transition: none;
+    }
+  }
+
+  .gallery-thumbnails {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.25rem;
+    margin-top: 0.25rem;
+  }
+
+  .gallery-thumbnail {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .gallery-thumbnail[data-gallery-video]::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    width: 1.5rem;
+    height: 1.5rem;
+    place-items: center;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 70%);
+    color: white;
+    content: "▶";
+    font-size: 0.7rem;
+    transform: translate(-50%, -50%);
+  }
+
+  .gallery-thumbnails img,
+  .gallery-thumbnails video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .gallery-thumbnails [hidden] {
+    display: none;
+  }
+
+  .gallery-lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: rgb(0 0 0 / 80%);
+  }
+
+  .gallery-lightbox::backdrop {
+    background: transparent;
+  }
+
+  .gallery-lightbox-image {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+  }
+
+  .gallery-lightbox-close {
+    position: absolute;
+    z-index: 1;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid white;
+    border-radius: 50%;
+    background: transparent;
+    color: white;
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  @media (max-width: 700px) {
+    .gallery-arrow,
+    .arrow-indicator {
+      width: 32px;
+      height: 32px;
+    }
+
+    .gallery-arrow-left {
+      left: -36px;
+    }
+
+    .gallery-arrow-right {
+      right: -36px;
+    }
+  }
+</style>

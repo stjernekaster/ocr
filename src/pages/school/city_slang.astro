@@ -1,0 +1,1764 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import GalleryView from "../../components/GalleryView.astro";
+import SectionBreaker from "../../components/SectionBreaker.astro";
+
+const typographyPath = "/school_projects/city_slang/typography/";
+const alphabet = "ABCDEFGHIJKLMNOPQRSTUVXYZÆØÅ".split("");
+const lowercaseAlphabet = "abcdefghijklmnopqrstuvxyzæøå".split("");
+
+const glyphSource = (letter: string) => {
+  if (letter.toLowerCase() === "w") return undefined;
+  const filename = /[A-ZÆØÅ]/.test(letter)
+    ? `${letter}_1.svg`
+    : `${letter}_2.svg`;
+  return `${typographyPath}${filename}`;
+};
+---
+
+<Layout title="SEMESTERPROJEKT" meta="Fra City Slang til skrifttype">
+  <main class="city-slang">
+    <section class="page-section hero-video-section" aria-label="Typografi">
+      <a class="back-link" href="/school">Tilbage</a>
+      <video loop muted playsinline preload="auto" aria-hidden="true">
+        <source
+          src="/school_projects/city_slang/hero_video.mp4"
+          type="video/mp4"
+        />
+      </video>
+    </section>
+
+    <SectionBreaker />
+
+    <section class="project-meta" aria-label="Projektinformation">
+      <table class="project-meta-table">
+        <caption class="visually-hidden">
+          Projektinformation for Bydrøm
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">PROJEKT</th>
+            <th scope="col">BYDRØM</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">FORLØB</th>
+            <td>SEMESTERPROJEKT / CITY SLANG</td>
+          </tr>
+          <tr>
+            <th scope="row">LAVET AF</th>
+            <td>OSCAR D. LAURSEN</td>
+          </tr>
+          <tr>
+            <th scope="row">MATERIALER</th>
+            <td>
+              FIGMA, ILLUSTRATOR, FONTFORGE, CALLIGRAPHR, LASERSKÆRER,
+              TRÆVÆRKSTED OG LETTERPRESS VÆRKSTED
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">DATO</th>
+            <td>D. 10. DECEMBER 2026</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="specimen page-section" aria-label="Skriftprøve">
+      <div class="specimen-layout">
+        <div class="specimen-artboard">
+          <div class="sample-pair" aria-label="A og a" aria-live="polite">
+            <div class="sample-glyph-slot sample-glyph-slot--uppercase">
+              <img
+                data-glyph="uppercase"
+                src={`${typographyPath}A_1.svg`}
+                alt="A"
+              />
+            </div>
+            <div class="sample-glyph-slot sample-glyph-slot--lowercase">
+              <img
+                data-glyph="lowercase"
+                src={`${typographyPath}a_2.svg`}
+                alt="a"
+              />
+            </div>
+          </div>
+          <div class="alphabet-sample" aria-label="Hele alfabetet">
+            <div
+              class="alphabet-line alphabet-line--uppercase"
+              aria-label="Store bogstaver"
+            >
+              {
+                alphabet.map((letter) => {
+                  const src = glyphSource(letter);
+                  const lowercaseSrc = glyphSource(letter.toLowerCase());
+                  return src && lowercaseSrc ? (
+                    <button
+                      class="alphabet-letter alphabet-letter--uppercase"
+                      type="button"
+                      data-letter={letter}
+                      data-uppercase-src={src}
+                      data-lowercase-src={lowercaseSrc}
+                      style={`--glyph-mask: url("${src}")`}
+                      aria-label={`Vis bogstavet ${letter}`}
+                      aria-pressed={letter === "A"}
+                    >
+                      <img src={src} alt="" />
+                    </button>
+                  ) : null;
+                })
+              }
+            </div>
+            <img
+              class="alphabet-star"
+              src={`${typographyPath}Star.svg`}
+              alt="*"
+            />
+            <div
+              class="alphabet-line alphabet-line--lowercase"
+              aria-label="Små bogstaver"
+            >
+              {
+                lowercaseAlphabet.map((letter) => {
+                  const src = glyphSource(letter);
+                  const uppercaseSrc = glyphSource(letter.toUpperCase());
+                  return src && uppercaseSrc ? (
+                    <button
+                      class="alphabet-letter alphabet-letter--lowercase"
+                      type="button"
+                      data-letter={letter}
+                      data-uppercase-src={uppercaseSrc}
+                      data-lowercase-src={src}
+                      style={`--glyph-mask: url("${src}")`}
+                      aria-label={`Vis bogstavet ${letter}`}
+                      aria-pressed={letter === "a"}
+                    >
+                      <img src={src} alt="" />
+                    </button>
+                  ) : null;
+                })
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="intro page-section"
+      aria-label="Fra City Slang til skrifttype"
+    >
+      <div class="intro-layout">
+        <div class="copy">
+          <h2>Fra City Slang<br />til skrifttype</h2>
+          <p>
+            Med udgangspunkt i digtoplæsningen med Søren Ulrik Thomsen den 1.
+            december blev jeg inspireret af hans tekster og de visuelle indtryk
+            på skærmen til at undersøge spørgsmålet: Hvornår kalder man noget et
+            hjem?
+          </p>
+          <p>
+            Et hjem er ikke nødvendigvis begrænset til en fysisk adresse. Det
+            kan også være en mental tilstand, en følelse af tilhørsforhold eller
+            noget, man bærer med sig. For selvom man har en adresse, er det ikke
+            ensbetydende med, at man føler sig hjemme.
+          </p>
+          <p>
+            Jeg valgte derfor at undersøge spørgsmålet helt bogstaveligt ved at
+            rette blikket mod husene i mit nærområde, hvor ejernes navne er
+            indgraveret i facaden. Små spor af identitet, tilhørsforhold og
+            menneskers behov for at sætte deres præg på det sted, de kalder
+            hjem.
+          </p>
+        </div>
+        <div class="book-stage" data-open="false">
+          <button
+            class="book-toggle"
+            type="button"
+            aria-label="Åbn bogen"
+            aria-expanded="false"
+          >
+            <span class="book-spread" aria-hidden="true">
+              <span class="book-page book-page--right">
+                <img
+                  src="/school_projects/city_slang/hus.png"
+                  alt="Et andet sted i samme hus, side 67"
+                  loading="lazy"
+                />
+              </span>
+              <span class="book-cover">
+                <span class="book-cover-face book-cover-face--front">
+                  <img
+                    src="/school_projects/city_slang/bog.png"
+                    alt=""
+                    loading="lazy"
+                  />
+                </span>
+                <span class="book-cover-face book-cover-face--inside">
+                  <img
+                    src="/school_projects/city_slang/kvarter.png"
+                    alt="Glemt kvarter, side 16"
+                    loading="lazy"
+                  />
+                </span>
+              </span>
+            </span>
+          </button>
+        </div>
+        <button
+          class="book-hint"
+          type="button"
+          aria-label="Klik her for at åbne bogen"
+          hidden
+        >
+          <img src="/school_projects/city_slang/arrow.svg" alt="" />
+          <span>Klik<br />her</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="project page-section" aria-label="Projektstart">
+      <div class="split-layout">
+        <GalleryView group={1} />
+        <div class="copy">
+          <h2>Projektstart</h2>
+          <p>
+            På en gåtur gennem Amagerbro stødte jeg på en række huse med
+            indgraverede navne. Jeg begyndte at lægge mærke til, hvordan navnene
+            ofte bærer præg af en særlig tradition. Mange består af et
+            kvindeligt fornavn efterfulgt af ordet Minde.
+          </p>
+          <p>
+            Traditionen med husnavne har rødder tilbage i slutningen af
+            1700-tallet, hvor landboreformerne medførte, at mange gårde blev
+            flyttet ud fra landsbyerne og derfor fik nye navne.
+          </p>
+          <p>
+            På tværs af husene fandt jeg også et gennemgående typografisk
+            udtryk. En tynd, kondenseret serifskrift gik igen på mange af
+            facaderne. Det blev et visuelt spor, som jeg tog med videre i
+            udviklingen af min egen skrifttype.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="calligraphy page-section" aria-label="Kaligrafi">
+      <div class="split-layout">
+        <div class="copy">
+          <h2>Kaligrafi</h2>
+          <p>
+            Processen begyndte med blyant og papir, hvor jeg tegnede bogstaverne
+            i hånden for at undersøge deres former, bøjninger, seriffer og
+            visuelle identitet. Gennem de første skitser fandt jeg gradvist frem
+            til et udtryk, som jeg arbejdede videre med ved at tegne resten af
+            alfabetet op i Illustrator.
+          </p>
+          <p>
+            Da bogstaverne havde fundet deres form, omsatte jeg dem til en
+            digital skrifttype ved hjælp af Calligraphr. Gennem deres
+            templatesheets kunne jeg samle de enkelte bogstaver til en font, der
+            kunne bruges digitalt.
+          </p>
+          <a
+            class="download-text"
+            href="/school_projects/city_slang/bydroem.ttf"
+            download="bydroem.ttf"
+          >
+            ↓ Download bydrøm.ttf
+          </a>
+        </div>
+        <GalleryView group={2} />
+      </div>
+    </section>
+
+    <section class="handwork page-section" aria-label="Håndarbejde">
+      <div class="split-layout">
+        <GalleryView group={3} />
+        <div class="copy">
+          <h2>Håndarbejde</h2>
+          <p>
+            Da skrifttypen var færdig, søgte jeg mod Metalværkstedet for at
+            arbejde videre med træ og laserprint. Her ville jeg omsætte
+            bogstaverne til fysiske letterpress-klodser.
+          </p>
+          <p>
+            Det var vigtigt for mig at føre skrifttypen ud af det digitale rum
+            og give den en fysisk tilstedeværelse. Noget, man ikke blot kan
+            betragte på en skærm, men også stå med i hænderne. Samtidig ønskede
+            jeg at skabe en fornemmelse af, at klodserne havde en historie, som
+            om de var taget direkte fra de virkelige huse, der oprindeligt
+            inspirerede projektet.
+          </p>
+          <p>
+            Jeg startede med at laserprinte bogstaverne på en træplade, som
+            efterfølgende blev limet fast på en større plade. Herfra blev de
+            skåret ud i træværkstedet og til sidst skiveslebet.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <!-- 1. Container til 3D-objektet -->
+      <div id="wood-block-3d" style="width: 100%; height: 500px; cursor: grab;">
+      </div>
+
+      <!-- 2. Three.js importmap (kan udelades, hvis du allerede loader Three.js på siden) -->
+      <script type="importmap">
+        {
+          "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+          }
+        }
+      </script>
+
+      <!-- 3. Script der bygger træklodsen ind i containeren -->
+      <script type="module">
+        import * as THREE from "three";
+        import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+        const container = document.getElementById("wood-block-3d");
+
+        // Startposition for kameraet (bruges også når den resetter)
+        const INITIAL_CAM_POS = new THREE.Vector3(3.8, 4.8, 5.2);
+        const INITIAL_TARGET = new THREE.Vector3(0, 0, 0);
+
+        // Scene & kamera
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(
+          40,
+          container.clientWidth / container.clientHeight,
+          0.1,
+          100,
+        );
+        camera.position.copy(INITIAL_CAM_POS);
+
+        // Renderer med gennemsigtig baggrund
+        const renderer = new THREE.WebGLRenderer({
+          antialias: true,
+          alpha: true,
+        });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        container.appendChild(renderer.domElement);
+
+        // Musestyring + automatisk rotation
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.enableZoom = false;
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 1.6;
+
+        // Variabler til 3-sekunders reset
+        let resetTimeout = null;
+        let isResetting = false;
+
+        // Når brugeren tager fat i klodsen: stop rotation, afbryd eventuel reset-timer
+        controls.addEventListener("start", () => {
+          controls.autoRotate = false;
+          isResetting = false;
+          clearTimeout(resetTimeout);
+        });
+
+        // Når brugeren slipper klodsen: start 3 sekunders nedtælling til reset
+        controls.addEventListener("end", () => {
+          clearTimeout(resetTimeout);
+          resetTimeout = setTimeout(() => {
+            isResetting = true;
+          }, 3000);
+        });
+
+        // Neutral, naturlig lyssætning der holder træet varmt brunt uden gult/orange skær
+        scene.add(new THREE.AmbientLight(0xffffff, 1.15));
+
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.55);
+        keyLight.position.set(4, 9, 6);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.set(1024, 1024);
+        scene.add(keyLight);
+
+        const rimLight = new THREE.DirectionalLight(0xf4f6f8, 0.75);
+        rimLight.position.set(-5, 4, -6);
+        scene.add(rimLight);
+
+        // Trætekstur med fine, lige og tætte træårer som på referencebilledet
+        function createWoodTextures() {
+          const width = 1024,
+            height = 1024;
+          const colorCanvas = document.createElement("canvas");
+          colorCanvas.width = width;
+          colorCanvas.height = height;
+          const cCtx = colorCanvas.getContext("2d");
+
+          const bumpCanvas = document.createElement("canvas");
+          bumpCanvas.width = width;
+          bumpCanvas.height = height;
+          const bCtx = bumpCanvas.getContext("2d");
+
+          // Afdæmpet, neutral lysebrun grundfarve (som på klodsen i referencebilledet)
+          cCtx.fillStyle = "#b5936d";
+          cCtx.fillRect(0, 0, width, height);
+
+          bCtx.fillStyle = "#808080";
+          bCtx.fillRect(0, 0, width, height);
+
+          // Tætte, fine og næsten lige træfibre
+          for (let i = 0; i < 900; i++) {
+            const x = Math.random() * width;
+            const w = Math.random() * 2.5 + 0.4;
+            const alpha = Math.random() * 0.11;
+            const isDark = Math.random() > 0.45;
+
+            cCtx.strokeStyle = isDark
+              ? `rgba(115, 86, 56, ${alpha})`
+              : `rgba(205, 178, 146, ${alpha})`;
+            cCtx.lineWidth = w;
+            cCtx.beginPath();
+            cCtx.moveTo(x, 0);
+            const drift = (Math.random() - 0.5) * 10;
+            cCtx.bezierCurveTo(
+              x + drift,
+              height * 0.33,
+              x - drift,
+              height * 0.66,
+              x + (Math.random() - 0.5) * 6,
+              height,
+            );
+            cCtx.stroke();
+
+            bCtx.strokeStyle = isDark
+              ? `rgba(105, 105, 105, ${alpha * 1.3})`
+              : `rgba(150, 150, 150, ${alpha * 1.3})`;
+            bCtx.lineWidth = w;
+            bCtx.beginPath();
+            bCtx.moveTo(x, 0);
+            bCtx.bezierCurveTo(
+              x + drift,
+              height * 0.33,
+              x - drift,
+              height * 0.66,
+              x + (Math.random() - 0.5) * 6,
+              height,
+            );
+            bCtx.stroke();
+          }
+
+          const map = new THREE.CanvasTexture(colorCanvas);
+          const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+          map.colorSpace = THREE.SRGBColorSpace;
+          map.wrapS = map.wrapT = THREE.RepeatWrapping;
+          bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
+          return { map, bumpMap };
+        }
+
+        const { map, bumpMap } = createWoodTextures();
+
+        // 1. Lysebrunt træmateriale til selve klodsen
+        const woodMaterial = new THREE.MeshStandardMaterial({
+          map: map,
+          bumpMap: bumpMap,
+          bumpScale: 0.008,
+          roughness: 0.76,
+          metalness: 0.02,
+        });
+
+        // 2. Varmt mellembrunt træmateriale til bogstavet A (top og sider)
+        const darkerLetterMaterial = new THREE.MeshStandardMaterial({
+          map: map,
+          bumpMap: bumpMap,
+          bumpScale: 0.008,
+          color: 0xc2a88e, // Giver den præcise mellembrune kontrast mellem klodsen og A'et
+          roughness: 0.7,
+          metalness: 0.02,
+        });
+
+        // Træklods + bogstavet "A"
+        const blockGroup = new THREE.Group();
+        const blockHeight = 0.72;
+
+        const blockGeo = new THREE.BoxGeometry(2.0, blockHeight, 3.65);
+        const blockMesh = new THREE.Mesh(blockGeo, woodMaterial);
+        blockMesh.castShadow = true;
+        blockMesh.receiveShadow = true;
+        blockGroup.add(blockMesh);
+
+        const aShape = new THREE.Shape();
+        aShape.moveTo(-0.86, -1.68);
+        aShape.lineTo(-0.34, -1.68);
+        aShape.lineTo(-0.34, -1.58);
+        aShape.quadraticCurveTo(-0.46, -1.57, -0.42, -1.35);
+        aShape.lineTo(-0.18, -0.24);
+        aShape.lineTo(0.25, -0.24);
+        aShape.lineTo(0.51, -1.35);
+        aShape.quadraticCurveTo(0.55, -1.57, 0.41, -1.58);
+        aShape.lineTo(0.41, -1.68);
+        aShape.lineTo(0.94, -1.68);
+        aShape.lineTo(0.94, -1.58);
+        aShape.quadraticCurveTo(0.8, -1.57, 0.75, -1.35);
+        aShape.lineTo(0.08, 1.68);
+        aShape.lineTo(-0.44, 1.68);
+        aShape.lineTo(-0.44, 1.62);
+        aShape.quadraticCurveTo(-0.24, 1.54, -0.17, 1.44);
+        aShape.lineTo(-0.73, -1.35);
+        aShape.quadraticCurveTo(-0.77, -1.57, -0.86, -1.58);
+        aShape.closePath();
+
+        const counterHole = new THREE.Path();
+        counterHole.moveTo(-0.14, -0.05);
+        counterHole.lineTo(0.21, -0.05);
+        counterHole.lineTo(-0.01, 0.98);
+        counterHole.closePath();
+        aShape.holes.push(counterHole);
+
+        const letterGeo = new THREE.ExtrudeGeometry(aShape, {
+          depth: 0.15,
+          bevelEnabled: true,
+          bevelThickness: 0.012,
+          bevelSize: 0.01,
+          bevelSegments: 3,
+        });
+        letterGeo.rotateX(-Math.PI / 2);
+
+        const letterMesh = new THREE.Mesh(letterGeo, darkerLetterMaterial);
+        letterMesh.position.y = blockHeight / 2;
+        letterMesh.castShadow = true;
+        letterMesh.receiveShadow = true;
+        blockGroup.add(letterMesh);
+
+        scene.add(blockGroup);
+
+        // Skift cursor ved træk
+        container.addEventListener(
+          "pointerdown",
+          () => (container.style.cursor = "grabbing"),
+        );
+        window.addEventListener(
+          "pointerup",
+          () => (container.style.cursor = "grab"),
+        );
+
+        // Responsiv tilpasning til containerens størrelse
+        const resizeObserver = new ResizeObserver(() => {
+          if (!container.clientWidth || !container.clientHeight) return;
+          camera.aspect = container.clientWidth / container.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(container.clientWidth, container.clientHeight);
+        });
+        resizeObserver.observe(container);
+
+        // Render-loop med blød tilbagevenden til startposition ved reset
+        function animate() {
+          requestAnimationFrame(animate);
+
+          if (isResetting) {
+            camera.position.lerp(INITIAL_CAM_POS, 0.08);
+            controls.target.lerp(INITIAL_TARGET, 0.08);
+
+            if (camera.position.distanceTo(INITIAL_CAM_POS) < 0.03) {
+              camera.position.copy(INITIAL_CAM_POS);
+              controls.target.copy(INITIAL_TARGET);
+              isResetting = false;
+              controls.autoRotate = true;
+            }
+          }
+
+          controls.update();
+          renderer.render(scene, camera);
+        }
+        animate();
+      </script>
+    </section>
+
+    <section class="writing page-section" aria-label="Skriv her">
+      <div class="writing-content">
+        <input
+          id="house-name"
+          name="house-name"
+          type="text"
+          placeholder="Skriv her"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+        />
+        <div class="writing-line" aria-hidden="true"></div>
+        <label class="writing-prompt" for="house-name">
+          AFPRØV SKRIFTTYPEN
+        </label>
+        <button
+          class="writing-arrow"
+          type="button"
+          aria-label="Download husnavnet som PNG"
+          disabled
+          style="font-family: ZT Nature; text-decoration: underline; font-size: 1.8rem; color: #080808;"
+        >
+          ↓
+        </button>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  const heroVideo = document.querySelector<HTMLVideoElement>(
+    ".hero-video-section video",
+  );
+
+  if (heroVideo) {
+    const heroVideoObserver = new IntersectionObserver(([entry]) => {
+      if (!entry) return;
+
+      if (entry.isIntersecting) {
+        heroVideo.currentTime = 0;
+        void heroVideo.play().catch((error: unknown) => {
+          console.error("Could not play the hero video.", error);
+        });
+      } else {
+        heroVideo.pause();
+      }
+    });
+
+    heroVideoObserver.observe(heroVideo);
+  }
+
+  const bookToggle = document.querySelector<HTMLButtonElement>(".book-toggle");
+  const bookStage = document.querySelector<HTMLElement>(".book-stage");
+  const bookCover = document.querySelector<HTMLElement>(".book-cover");
+  const bookHint = document.querySelector<HTMLButtonElement>(".book-hint");
+
+  if (bookToggle && bookStage && bookHint) {
+    let isBookHintDismissed = false;
+    let isBookVisible = false;
+
+    const updateBookHintVisibility = () => {
+      bookHint.hidden = !isBookVisible || isBookHintDismissed;
+    };
+
+    const bookHintObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return;
+        isBookVisible = entry.isIntersecting;
+        updateBookHintVisibility();
+      },
+      { threshold: 0.15 },
+    );
+
+    bookHintObserver.observe(bookStage);
+
+    const dismissBookHint = () => {
+      isBookHintDismissed = true;
+      bookHint.hidden = true;
+    };
+
+    bookToggle.addEventListener("click", () => {
+      const isOpen = bookToggle.getAttribute("aria-expanded") === "true";
+      bookToggle.setAttribute("aria-expanded", String(!isOpen));
+      bookToggle.setAttribute("aria-label", isOpen ? "Åbn bogen" : "Luk bogen");
+      bookStage.setAttribute("data-open", String(!isOpen));
+
+      if (!isOpen) {
+        dismissBookHint();
+      }
+    });
+
+    bookHint.addEventListener("click", () => {
+      if (bookToggle.getAttribute("aria-expanded") === "true") {
+        dismissBookHint();
+      } else {
+        bookToggle.click();
+      }
+    });
+  }
+
+  if (bookCover && bookStage) {
+    let lastRotation: number | null = null;
+    const rotationOptions = [-2, 1.5, 3.2];
+
+    bookCover.addEventListener("mouseenter", () => {
+      let rotation: number;
+      do {
+        rotation =
+          rotationOptions[Math.floor(Math.random() * rotationOptions.length)];
+      } while (rotation === lastRotation);
+
+      bookStage.style.setProperty("--book-hover-rotation", `${rotation}deg`);
+      lastRotation = rotation;
+    });
+
+    bookCover.addEventListener("mouseleave", () => {
+      bookStage.style.removeProperty("--book-hover-rotation");
+    });
+  }
+
+  const houseNameInput =
+    document.querySelector<HTMLInputElement>("#house-name");
+  const houseNameDownload =
+    document.querySelector<HTMLButtonElement>(".writing-arrow");
+
+  if (houseNameInput && houseNameDownload) {
+    const updateHouseName = () => {
+      const value = houseNameInput.value;
+      const selectionStart = houseNameInput.selectionStart ?? value.length;
+      const selectionEnd = houseNameInput.selectionEnd ?? selectionStart;
+      const uppercaseValue = value.toLocaleUpperCase("da-DK");
+
+      if (value !== uppercaseValue) {
+        houseNameInput.value = uppercaseValue;
+        houseNameInput.setSelectionRange(
+          value.slice(0, selectionStart).toLocaleUpperCase("da-DK").length,
+          value.slice(0, selectionEnd).toLocaleUpperCase("da-DK").length,
+        );
+      }
+
+      houseNameDownload.disabled = uppercaseValue.trim().length === 0;
+    };
+
+    const downloadHouseName = async () => {
+      const name = houseNameInput.value.trim();
+      if (!name) return;
+
+      const fontSize = 128;
+      const padding = 24;
+      const scale = 2;
+      await document.fonts.load(`${fontSize}px "Bydroem"`, name);
+
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("2d");
+      if (!context) {
+        throw new Error("Could not create a canvas for the house name.");
+      }
+
+      context.font = `${fontSize}px "Bydroem"`;
+      const metrics = context.measureText(name);
+      const ascent = metrics.actualBoundingBoxAscent || fontSize * 0.8;
+      const descent = metrics.actualBoundingBoxDescent || fontSize * 0.2;
+      const textWidth = Math.ceil(metrics.width + padding * 2);
+      const textHeight = Math.ceil(ascent + descent + padding * 2);
+
+      canvas.width = textWidth * scale;
+      canvas.height = textHeight * scale;
+      context.scale(scale, scale);
+      context.font = `${fontSize}px "Bydroem"`;
+      context.fillStyle = "#080808";
+      context.textBaseline = "alphabetic";
+      context.fillText(name, padding, padding + ascent);
+
+      const image = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob((blob) => {
+          if (blob) {
+            resolve(blob);
+          } else {
+            reject(new Error("Could not create a PNG from the house name."));
+          }
+        }, "image/png");
+      });
+
+      const imageUrl = URL.createObjectURL(image);
+      const downloadLink = document.createElement("a");
+      downloadLink.href = imageUrl;
+      downloadLink.download = "husnavn.png";
+      document.body.append(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+      window.setTimeout(() => URL.revokeObjectURL(imageUrl), 1000);
+    };
+
+    houseNameInput.addEventListener("input", updateHouseName);
+    houseNameDownload.addEventListener("click", () => {
+      void downloadHouseName().catch((error: unknown) => {
+        console.error("Could not download the house name image.", error);
+        window.alert("Billedet kunne ikke downloades. Prøv igen.");
+      });
+    });
+    updateHouseName();
+  }
+
+  const specimen = document.querySelector(".specimen");
+
+  if (specimen) {
+    const layout = specimen.querySelector<HTMLElement>(".specimen-layout");
+    const artboard = specimen.querySelector<HTMLElement>(".specimen-artboard");
+    const samplePair = specimen.querySelector<HTMLElement>(".sample-pair");
+
+    if (layout && artboard) {
+      const resizeArtboard = () => {
+        artboard.style.setProperty(
+          "--artboard-scale",
+          String(layout.clientWidth / 1246),
+        );
+      };
+
+      resizeArtboard();
+      new ResizeObserver(resizeArtboard).observe(layout);
+    }
+
+    const buttons = Array.from(
+      specimen.querySelectorAll<HTMLButtonElement>(
+        ".alphabet-letter--uppercase",
+      ),
+    );
+    const allLetterButtons = Array.from(
+      specimen.querySelectorAll<HTMLButtonElement>(".alphabet-letter"),
+    );
+    const alphabetSample =
+      specimen.querySelector<HTMLElement>(".alphabet-sample");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    if (alphabetSample && layout) {
+      const letterCenters = new Map<
+        HTMLButtonElement,
+        { x: number; y: number }
+      >();
+      let pointerPosition: { x: number; y: number } | undefined;
+      let pushFrame = 0;
+
+      const resetLetterPush = () => {
+        pointerPosition = undefined;
+        if (pushFrame) {
+          window.cancelAnimationFrame(pushFrame);
+          pushFrame = 0;
+        }
+        allLetterButtons.forEach((button) => {
+          button.style.removeProperty("--letter-push-x");
+          button.style.removeProperty("--letter-push-y");
+          button.style.removeProperty("--letter-push-scale");
+        });
+      };
+
+      const applyLetterPush = () => {
+        pushFrame = 0;
+        const pointer = pointerPosition;
+        if (!pointer) return;
+        const visualScale = (layout.clientWidth / 1246) * 0.805;
+        if (visualScale <= 0) return;
+
+        allLetterButtons.forEach((button) => {
+          const center = letterCenters.get(button);
+          if (!center) return;
+
+          const deltaX = pointer.x - center.x;
+          const deltaY = pointer.y - center.y;
+          const distance = Math.hypot(deltaX, deltaY);
+          const influence = Math.max(0, 1 - distance / 100);
+          const pushDistance = influence * 2.2;
+          const directionY = distance === 0 ? 0 : deltaY / distance;
+
+          button.style.setProperty("--letter-push-x", "0px");
+          button.style.setProperty(
+            "--letter-push-y",
+            `${(directionY * pushDistance) / visualScale}px`,
+          );
+          button.style.setProperty(
+            "--letter-push-scale",
+            `${1 + influence * 0.022}`,
+          );
+        });
+      };
+
+      alphabetSample.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "touch" || reducedMotion.matches) return;
+        resetLetterPush();
+        allLetterButtons.forEach((button) => {
+          const rect = button.getBoundingClientRect();
+          letterCenters.set(button, {
+            x: rect.left + rect.width / 2,
+            y: rect.top + rect.height / 2,
+          });
+        });
+      });
+
+      alphabetSample.addEventListener("pointermove", (event) => {
+        if (
+          event.pointerType === "touch" ||
+          reducedMotion.matches ||
+          letterCenters.size === 0
+        ) {
+          return;
+        }
+        pointerPosition = { x: event.clientX, y: event.clientY };
+        if (!pushFrame) {
+          pushFrame = window.requestAnimationFrame(applyLetterPush);
+        }
+      });
+
+      alphabetSample.addEventListener("pointerleave", resetLetterPush);
+    }
+
+    const uppercaseGlyph = specimen.querySelector<HTMLImageElement>(
+      '[data-glyph="uppercase"]',
+    );
+    const lowercaseGlyph = specimen.querySelector<HTMLImageElement>(
+      '[data-glyph="lowercase"]',
+    );
+    const lowercaseBaselines: Record<string, number> = {
+      b: 49,
+      d: 49,
+      f: 49,
+      g: 34,
+      h: 49,
+      i: 48,
+      j: 49,
+      k: 49,
+      l: 49,
+      p: 34,
+      q: 34,
+      t: 40,
+      y: 34,
+      å: 48.55,
+    };
+
+    if (buttons.length && uppercaseGlyph && lowercaseGlyph) {
+      let activeIndex = buttons.findIndex(
+        (button) => button.getAttribute("aria-pressed") === "true",
+      );
+      if (activeIndex < 0) activeIndex = 0;
+      let timer: number | undefined;
+
+      const showLetter = (index: number) => {
+        activeIndex = index;
+        const activeButton = buttons[activeIndex];
+        const letter = activeButton.dataset.letter;
+        const uppercaseSrc = activeButton.dataset.uppercaseSrc;
+        const lowercaseSrc = activeButton.dataset.lowercaseSrc;
+
+        if (!letter || !uppercaseSrc || !lowercaseSrc) return;
+
+        uppercaseGlyph.src = uppercaseSrc;
+        uppercaseGlyph.alt = letter;
+        uppercaseGlyph.dataset.letter = letter;
+        uppercaseGlyph.style.top = `${
+          278 - (letter === "Å" ? 63.8 : 49) * 4.536
+        }px`;
+        lowercaseGlyph.src = lowercaseSrc;
+        lowercaseGlyph.alt = letter.toLowerCase();
+        lowercaseGlyph.dataset.letter = letter.toLowerCase();
+        lowercaseGlyph.style.top = `${
+          278 - (lowercaseBaselines[letter.toLowerCase()] ?? 34) * 3.856
+        }px`;
+        samplePair?.setAttribute(
+          "aria-label",
+          `${letter} og ${letter.toLowerCase()}`,
+        );
+        samplePair?.setAttribute("data-letter", letter.toLowerCase());
+        allLetterButtons.forEach((button) => {
+          button.setAttribute(
+            "aria-pressed",
+            String(button.dataset.letter?.toUpperCase() === letter),
+          );
+        });
+      };
+
+      const scheduleNext = () => {
+        window.clearTimeout(timer);
+        if (reducedMotion.matches) return;
+
+        timer = window.setTimeout(() => {
+          showLetter((activeIndex + 1) % buttons.length);
+          scheduleNext();
+        }, 1500);
+      };
+
+      allLetterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const letter = button.dataset.letter?.toUpperCase();
+          const index = buttons.findIndex(
+            (uppercaseButton) => uppercaseButton.dataset.letter === letter,
+          );
+          if (index < 0) return;
+
+          showLetter(index);
+          scheduleNext();
+        });
+      });
+
+      showLetter(activeIndex);
+      scheduleNext();
+    }
+  }
+</script>
+
+<style>
+  .city-slang {
+    color: #080808;
+    font-family: "ZT Nature", serif;
+  }
+
+  .page-section {
+    position: relative;
+    display: grid;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    place-items: center;
+    overflow: hidden;
+    padding: 2rem 8vw;
+  }
+
+  .hero-video-section {
+    padding: 0;
+  }
+
+  .hero-video-section .back-link {
+    position: absolute;
+    z-index: 1;
+    top: 4rem;
+    left: 2.8vw;
+    display: block;
+    width: fit-content;
+    margin-bottom: 1rem;
+    color: grey;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 75%;
+    font-weight: 500;
+    text-decoration: underline;
+    transition: opacity 0.3s ease;
+  }
+
+  .hero-video-section .back-link:hover {
+    opacity: 0.5;
+  }
+
+  .hero-video-section video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: multiply;
+    transform: scale(0.6);
+  }
+
+  .project-meta {
+    display: grid;
+    min-height: 55svh;
+    place-items: center;
+    padding: 3rem 1rem;
+  }
+
+  .project-meta-table {
+    width: min(738px, 100%);
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    transform: scale(0.7);
+    font-family: owners-wide, sans-serif;
+    font-size: clamp(0.7rem, 1.1vw, 0.95rem);
+    line-height: 1.45;
+    text-transform: uppercase;
+  }
+
+  .project-meta-table th,
+  .project-meta-table td {
+    border: 0;
+    border-right: 2px solid #080808;
+    border-bottom: 2px solid #080808;
+    padding: 0.4rem 0.5rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .project-meta-table tr > :first-child {
+    border-left: 2px solid #080808;
+  }
+
+  .project-meta-table thead tr:first-child > * {
+    border-top: 2px solid #080808;
+  }
+
+  .project-meta-table th:first-child {
+    width: 22.5%;
+  }
+
+  .project-meta-table thead th {
+    font-weight: 700;
+  }
+
+  .project-meta-table tbody th {
+    font-weight: 400;
+  }
+
+  .specimen-layout {
+    position: relative;
+    width: min(84vw, 1246px);
+    aspect-ratio: 1246 / 297;
+    transform: scale(0.805);
+  }
+
+  .specimen-artboard {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1246px;
+    height: 297px;
+    transform: scale(var(--artboard-scale, 1));
+    transform-origin: top left;
+  }
+
+  .sample-pair {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 450px;
+    height: 297px;
+  }
+
+  .sample-glyph-slot {
+    position: absolute;
+    top: 0;
+    height: 100%;
+  }
+
+  .sample-glyph-slot--uppercase {
+    left: 100px;
+    width: 140px;
+  }
+
+  .sample-glyph-slot--lowercase {
+    left: 230px;
+    width: 120px;
+  }
+
+  .sample-pair[data-letter="m"] .sample-glyph-slot--uppercase,
+  .sample-pair[data-letter="æ"] .sample-glyph-slot--uppercase {
+    left: 70px;
+  }
+
+  .sample-pair[data-letter="m"] .sample-glyph-slot--lowercase,
+  .sample-pair[data-letter="æ"] .sample-glyph-slot--lowercase {
+    left: 260px;
+  }
+
+  .sample-pair[data-letter="x"] .sample-glyph-slot--uppercase {
+    left: 80px;
+  }
+
+  .sample-pair[data-letter="x"] .sample-glyph-slot--lowercase {
+    left: 250px;
+  }
+
+  .sample-pair[data-letter="f"] .sample-glyph-slot--uppercase,
+  .sample-pair[data-letter="j"] .sample-glyph-slot--uppercase {
+    left: 110px;
+  }
+
+  .sample-pair[data-letter="f"] .sample-glyph-slot--lowercase,
+  .sample-pair[data-letter="j"] .sample-glyph-slot--lowercase {
+    left: 220px;
+  }
+
+  .sample-glyph-slot img {
+    position: absolute;
+    top: 55.736px;
+    right: 0;
+    left: 0;
+    width: auto;
+    height: auto;
+    margin-inline: auto;
+    transform-origin: 50% 0;
+  }
+
+  .sample-glyph-slot--uppercase img {
+    transform: scale(4.536);
+  }
+
+  .sample-glyph-slot--lowercase img {
+    top: 146.896px;
+    transform: scale(3.856);
+  }
+
+  .alphabet-sample {
+    position: absolute;
+    inset: 0;
+  }
+
+  .alphabet-line {
+    position: absolute;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .alphabet-line--uppercase {
+    top: 33px;
+    left: 450px;
+    width: 796px;
+    height: 49px;
+  }
+
+  .alphabet-line--lowercase {
+    top: 227px;
+    left: 469px;
+    width: 756px;
+    height: 69px;
+  }
+
+  .alphabet-line img,
+  .alphabet-letter {
+    display: block;
+    flex: 0 0 auto;
+    width: auto;
+    height: auto;
+    line-height: 0;
+  }
+
+  .alphabet-letter {
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    transform: translate3d(
+        var(--letter-push-x, 0px),
+        var(--letter-push-y, 0px),
+        0
+      )
+      scale(var(--letter-push-scale, 1));
+    transform-origin: center;
+    transition: transform 180ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  .alphabet-letter img,
+  .sample-glyph-slot img {
+    transition: opacity 150ms ease;
+  }
+
+  .alphabet-letter::after {
+    position: absolute;
+    inset: 0;
+    background: #e80000;
+    content: "";
+    pointer-events: none;
+    -webkit-mask: var(--glyph-mask) center / contain no-repeat;
+    mask: var(--glyph-mask) center / contain no-repeat;
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+
+  .alphabet-line--uppercase [data-letter="Å"] {
+    margin-top: -15px;
+  }
+
+  .alphabet-line--lowercase [data-letter="a"],
+  .alphabet-line--lowercase [data-letter="c"],
+  .alphabet-line--lowercase [data-letter="e"],
+  .alphabet-line--lowercase [data-letter="g"],
+  .alphabet-line--lowercase [data-letter="m"],
+  .alphabet-line--lowercase [data-letter="n"],
+  .alphabet-line--lowercase [data-letter="o"],
+  .alphabet-line--lowercase [data-letter="p"],
+  .alphabet-line--lowercase [data-letter="q"],
+  .alphabet-line--lowercase [data-letter="r"],
+  .alphabet-line--lowercase [data-letter="s"],
+  .alphabet-line--lowercase [data-letter="u"],
+  .alphabet-line--lowercase [data-letter="v"],
+  .alphabet-line--lowercase [data-letter="x"],
+  .alphabet-line--lowercase [data-letter="y"],
+  .alphabet-line--lowercase [data-letter="z"],
+  .alphabet-line--lowercase [data-letter="æ"],
+  .alphabet-line--lowercase [data-letter="ø"] {
+    margin-top: 15px;
+  }
+
+  .alphabet-line--lowercase [data-letter="t"] {
+    margin-top: 8px;
+  }
+
+  .alphabet-line--lowercase [data-letter="å"] {
+    margin-top: 0px;
+  }
+
+  .alphabet-line--lowercase [data-letter="f"] {
+    margin-right: -4px;
+  }
+
+  .alphabet-line--lowercase [data-letter="j"] {
+    margin-left: -10px;
+  }
+
+  .alphabet-letter[aria-pressed="true"] img {
+    opacity: 0;
+  }
+
+  .alphabet-letter[aria-pressed="true"]::after {
+    opacity: 1;
+  }
+
+  .alphabet-letter:hover img {
+    opacity: 0.3;
+  }
+
+  .alphabet-letter[aria-pressed="true"]:hover::after {
+    opacity: 0.3;
+  }
+
+  .alphabet-letter:focus-visible {
+    outline: 1px solid #080808;
+    outline-offset: 2px;
+  }
+
+  .alphabet-star {
+    position: absolute;
+    top: 145px;
+    left: 837px;
+    width: 20px;
+    height: 19px;
+  }
+
+  .intro-layout,
+  .split-layout {
+    display: grid;
+    position: relative;
+    width: min(74vw, 1100px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 5vw;
+  }
+
+  .split-layout {
+    align-items: center;
+  }
+
+  .intro-layout.intro-layout--book {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .project-gallery-column {
+    display: grid;
+    min-width: 0;
+    align-content: start;
+    justify-items: center;
+    gap: 1.5rem;
+  }
+
+  .project-gallery-column > .copy {
+    width: 100%;
+  }
+
+  .copy {
+    max-width: 32rem;
+  }
+
+  .copy h2 {
+    margin: 0 0 1.1rem;
+    font-family: owners-wide, sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+
+  .copy p {
+    margin: 0 0 0.7rem;
+    font-size: 14px;
+    line-height: 1.28;
+  }
+
+  .copy .download-text {
+    display: inline-block;
+    margin-top: 0.9rem;
+    color: inherit;
+    text-decoration: underline;
+    font-weight: 600;
+    transition: 0.2s;
+  }
+
+  .copy .download-text:hover {
+    opacity: 0.6;
+    transition: 0.2s;
+  }
+
+  .book-stage {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 32vw, calc(48vh * 1.289));
+    aspect-ratio: 2190 / 1699;
+    perspective: 1400px;
+    transition: transform 0.3s ease;
+  }
+
+  .book-hint {
+    position: absolute;
+    z-index: 3;
+    top: -21%;
+    left: 59%;
+    width: clamp(5.6rem, 8vw, 6.4rem);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #080808;
+    font-family: "Vamones", cursive;
+    font-size: clamp(0.84rem, 1.28vw, 1.2rem);
+    line-height: 0.78;
+    cursor: pointer;
+  }
+
+  .book-hint[hidden] {
+    display: none;
+  }
+
+  .book-hint img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .book-hint span {
+    position: absolute;
+    top: 37%;
+    left: 18%;
+    width: 64%;
+    text-align: center;
+    transform: translateX(-20%) rotate(-5deg);
+  }
+
+  .book-hint:focus-visible {
+    outline: 1px solid #080808;
+    outline-offset: 3px;
+  }
+
+  .book-stage[data-open="false"]:has(.book-cover:hover),
+  .book-stage[data-open="false"]:focus-within {
+    transform: rotate(var(--book-hover-rotation, 1.5deg)) scale(1.1);
+  }
+
+  .book-toggle {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    pointer-events: none;
+  }
+
+  .book-toggle:focus-visible .book-cover {
+    outline: 1px solid #728092;
+    outline-offset: 4px;
+  }
+
+  .book-spread {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transform: translateX(-25%);
+    transform-style: preserve-3d;
+    transition: transform 750ms ease;
+  }
+
+  .book-page,
+  .book-cover {
+    position: absolute;
+    top: 0;
+    height: 100%;
+  }
+
+  .book-page--right {
+    left: 50%;
+    width: 50%;
+    overflow: hidden;
+    border-radius: 0 2px 2px 0;
+    background: linear-gradient(
+      90deg,
+      #e4ded2,
+      #f8f5ed 5%,
+      #f8f5ed 96%,
+      #e0d9cc
+    );
+    box-shadow: 2px 3px 8px rgb(40 34 27 / 18%);
+  }
+
+  .book-page--right img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+  }
+
+  .book-page--right::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgb(40 34 27 / 20%),
+      transparent 14%,
+      transparent 95%,
+      rgb(40 34 27 / 8%)
+    );
+    content: "";
+    pointer-events: none;
+  }
+
+  .book-cover {
+    z-index: 1;
+    left: 50%;
+    width: 50%;
+    pointer-events: auto;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 750ms ease;
+    cursor: pointer;
+  }
+
+  .book-cover-face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    backface-visibility: hidden;
+  }
+
+  .book-cover-face--front img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+  }
+
+  .book-cover-face--inside img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+  }
+
+  .book-cover-face--inside {
+    transform: rotateY(180deg);
+    background: linear-gradient(
+      90deg,
+      #e4ded2,
+      #f5f0e6 8%,
+      #f5f0e6 96%,
+      #ddd5c8
+    );
+    box-shadow: inset -4px 0 8px rgb(40 34 27 / 5%);
+  }
+
+  .book-cover-face--inside::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(270deg, rgb(40 34 27 / 8%), transparent 16%);
+    content: "";
+    pointer-events: none;
+  }
+
+  .book-toggle[aria-expanded="true"] .book-spread {
+    pointer-events: auto;
+    cursor: pointer;
+    transform: translateX(0);
+  }
+
+  .book-toggle[aria-expanded="true"] .book-cover {
+    transform: rotateY(-180deg);
+  }
+
+  .book-toggle[aria-expanded="true"] .book-page--right {
+    box-shadow: 2px 4px 12px rgb(40 34 27 / 4%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .book-stage,
+    .book-spread,
+    .book-cover {
+      transition-duration: 0.01ms;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .book-stage {
+      width: min(48vw, calc(48vh * 1.289));
+    }
+  }
+
+  .split-layout > :first-child,
+  .split-layout > :last-child {
+    min-width: 0;
+  }
+
+  .writing-content {
+    width: min(86vw, 1240px);
+    text-align: center;
+    transform: scale(0.5);
+  }
+
+  .writing input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #080808;
+    font-family: "Bydroem", cursive;
+    font-size: clamp(3rem, 10vw, 9rem);
+    line-height: 1;
+    text-align: center;
+  }
+
+  .writing-line {
+    border-top: 3px solid #080808;
+  }
+
+  .writing input::placeholder {
+    color: #939faa;
+    font-family: "Bydroem", cursive;
+    opacity: 1;
+    text-transform: uppercase;
+  }
+
+  .writing-prompt {
+    display: block;
+    margin: 2rem 0 0;
+    color: #30363b;
+    font-family: "Owners Wide", sans-serif;
+    font-size: clamp(1rem, 1.65vw, 1.5rem);
+  }
+
+  .writing input:focus-visible {
+    outline: 1px solid #87939e;
+    outline-offset: 3px;
+  }
+
+  .writing-arrow {
+    display: grid;
+    width: 1rem;
+    margin: 0.75rem auto 0;
+    padding: 0 0 0.1rem;
+    place-items: center;
+    border: 0;
+
+    background: transparent;
+    color: #080808;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .writing-arrow:disabled {
+    cursor: not-allowed;
+    opacity: 1;
+  }
+
+  .writing-arrow:not(:disabled):hover {
+    color: #080808;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  @media (max-width: 700px) {
+    .page-section {
+      padding: 2rem 7vw;
+    }
+
+    .intro.page-section {
+      height: auto;
+      min-height: 100svh;
+      overflow: visible;
+    }
+
+    .page-section:has(> .split-layout) {
+      height: auto;
+      min-height: 100svh;
+      overflow: visible;
+    }
+
+    .intro-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+
+    .split-layout {
+      width: 86vw;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4vw;
+    }
+
+    .intro .copy h2 {
+      font-size: clamp(1rem, 4vw, 1.4rem);
+    }
+
+    .intro .copy p {
+      font-size: clamp(0.8rem, 2.4vw, 1rem);
+      line-height: 1.3;
+    }
+
+    .split-layout .copy h2 {
+      font-size: clamp(1rem, 4vw, 1.4rem);
+    }
+
+    .split-layout .copy p {
+      font-size: clamp(0.8rem, 2.4vw, 1rem);
+      line-height: 1.3;
+    }
+
+    .intro .book-hint {
+      position: relative;
+      top: auto;
+      left: auto;
+      order: 1;
+      justify-self: end;
+    }
+
+    .intro .book-stage {
+      order: 2;
+    }
+
+    .copy h2 {
+      font-size: clamp(0.8rem, 2.5vw, 1.1rem);
+    }
+
+    .copy p {
+      font-size: clamp(0.55rem, 1.7vw, 0.72rem);
+      line-height: 1.2;
+    }
+
+    .writing-content {
+      width: 86vw;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .page-section {
+      padding: 1.5rem 6vw;
+    }
+
+    .intro-layout {
+      width: 88vw;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    .split-layout {
+      width: 88vw;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    .copy h2 {
+      margin-bottom: 0.55rem;
+      font-size: 0.72rem;
+    }
+
+    .copy p {
+      margin-bottom: 0.45rem;
+      font-size: 0.48rem;
+      line-height: 1.15;
+    }
+
+    .writing-content {
+      width: 88vw;
+    }
+  }
+</style>

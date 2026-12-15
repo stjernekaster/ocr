@@ -1,0 +1,9 @@
+@font-face {
+    font-family: 'Bydroem';
+    src: url('Bydroem-Regular.woff2') format('woff2'),
+        url('Bydroem-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+

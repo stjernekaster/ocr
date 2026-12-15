@@ -316,6 +316,31 @@ const schoolProjects = [
     beskrivelse:
       "I forløbet Playful Interaction, skulle vi lave et interaktivt spil, som kunne spilles på en computer. Inspireret af en plakat i vores institut, valgte min gruppe og jeg at lave en valgbaseret interaktivt spil inspireret af Twilight. Her var pointen, at spilleren, som spillede som hovedpersonen Bella Swan, gennem valg i spillet kunne ændre historiens forløb, og afslutningsvis ende op med forskellige karakterer. Her var karakterene; Edward, Jacob, Alica, Carlisle og en endelse med Edward og Edward som par. Projektet er lavet med Katinka Arnbak, Ori Von Tangen Boukris, Christiane Rahbek og Karoline Bay Sjögren. Spillet kan findes her:",
   },
+  {
+    id: "city_slang",
+    titel: "BYDRØM",
+    dato: "27/11/2026",
+    beskrivelseLinks: [
+      {
+        url: "https://www.figma.com/proto/tqeIle9holHoseHMdWox3D/8bit-Twilight?node-id=4-2&page-id=0%3A1&starting-point-node-id=4%3A2&t=niyLDlSVD83JmXic-1",
+        label: "Twilight",
+      },
+    ],
+    kategorier: ["digitalt"],
+    billede: "/school_projects/city_slang/slang.png",
+    scale: 80,
+    billeder: [],
+    billedetekster: [
+      "Karakter Bella Swan",
+      "Spillets logo",
+      "Spilles 'Fight Scene'",
+      "Et af spillets afslutninger",
+      "Et af spillets afslutninger",
+    ],
+    skyggefarve: "#20d291",
+    beskrivelse:
+      "I forløbet Playful Interaction, skulle vi lave et interaktivt spil, som kunne spilles på en computer. Inspireret af en plakat i vores institut, valgte min gruppe og jeg at lave en valgbaseret interaktivt spil inspireret af Twilight. Her var pointen, at spilleren, som spillede som hovedpersonen Bella Swan, gennem valg i spillet kunne ændre historiens forløb, og afslutningsvis ende op med forskellige karakterer. Her var karakterene; Edward, Jacob, Alica, Carlisle og en endelse med Edward og Edward som par. Projektet er lavet med Katinka Arnbak, Ori Von Tangen Boukris, Christiane Rahbek og Karoline Bay Sjögren. Spillet kan findes her:",
+  },
 ];
 
 export default schoolProjects;
