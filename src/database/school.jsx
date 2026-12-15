@@ -231,6 +231,42 @@ const schoolProjects = [
       "Et side projekt lavet i p5.js og AI. Dette projekt er lavet ved siden af undervisning, for at teste programmets muligheder for generering af geometriske former.",
   },
   {
+    id: "dieter-rams",
+    titel: "Dieter Rams",
+    dato: "06/10/2026",
+    beskrivelseLinks: [
+      {
+        url: "https://www.figma.com/proto/5yuCEHoL24IsBuoDcYXxrz/Digital-Prototyping?node-id=3-3&viewport=232%2C191%2C0.05&t=0z9pT1891I85zTGX-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=3%3A3&page-id=3%3A2",
+        label: "Dieter Rams",
+      },
+    ],
+    kategorier: ["digital"],
+    billede: "/school_projects/dieter_rams/dieter1.gif",
+    scale: 85,
+    billeder: [
+      "/school_projects/dieter_rams/dieter2.png",
+      "/school_projects/dieter_rams/dieter3.png",
+      "/school_projects/dieter_rams/dieter4.png",
+      "/school_projects/dieter_rams/dieter5.png",
+      "/school_projects/dieter_rams/dieter6.png",
+      "/school_projects/dieter_rams/dieter7.png",
+      "/school_projects/dieter_rams/dieter8.png",
+    ],
+    billedetekster: [
+      "Illustration af Dieter Rams ur",
+      "Illustration af Dieter Rams båndafspiller",
+      "Illustration af Dieter Rams plade",
+      "Illustration af Dieter Rams TV",
+      "Illustration af Dieter Rams Projektor",
+      "Illustration af Dieter Rams Sourroundsystem",
+      "Prototype forbindelser",
+      "Hero-sektion",
+    ],
+    skyggefarve: "#ffffff",
+    beskrivelse:
+      "Projektet her er lavet i samarbejde med Katinka Arnbak, Clara Elisabeth Nielsen og Isabel Louisa Smart. Vi fik til opgave, at lave en hjemmeside dedikeret til en af 4 kunstnere vi fik udleveret. Her lavede vi en platform for Dieter Rams, og illusterede 10 af hans projekter. Hjemmesiden kan findes her:",
+  },
+  {
     id: "Random-Personality-Generator",
     titel: "Personality Generator",
     dato: "09/11/2026",
@@ -318,7 +354,7 @@ const schoolProjects = [
   },
   {
     id: "city_slang",
-    titel: "BYDRØM",
+    titel: "SEMESTER PROJEKT",
     dato: "27/11/2026",
     beskrivelseLinks: [
       {

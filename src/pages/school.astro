@@ -142,7 +142,10 @@ import Layout from "../layouts/Layout.astro";
             data-school-category={project.kategorier.join(" ")}
           >
             <div
-              class="project-visual"
+              class:list={[
+                "project-visual",
+                { "project-visual--rounded": project.id === "dieter-rams" },
+              ]}
               style={`--shadow-color: ${project.skyggefarve}`}
             >
               <span class="blur-shadow" aria-hidden="true" />
@@ -527,6 +530,10 @@ import Layout from "../layouts/Layout.astro";
     translate: -50% -50%;
     transform-origin: center;
     transition: transform 250ms ease;
+  }
+
+  .project-visual--rounded img {
+    border-radius: 12px;
   }
 
   .project-card:hover .project-visual img,
