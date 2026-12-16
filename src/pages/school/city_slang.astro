@@ -20,7 +20,27 @@ const glyphSource = (letter: string) => {
   <main class="city-slang">
     <section class="page-section hero-video-section" aria-label="Typografi">
       <a class="back-link" href="/school">Tilbage</a>
-      <video loop muted playsinline preload="auto" aria-hidden="true">
+      <video
+        class="hero-video-background"
+        muted
+        playsinline
+        preload="auto"
+        autoplay
+        loop
+        aria-hidden="true"
+      >
+        <source
+          src="/school_projects/city_slang/baggrund.mp4"
+          type="video/mp4"
+        />
+      </video>
+      <video
+        class="hero-video-typography"
+        muted
+        playsinline
+        preload="auto"
+        aria-hidden="true"
+      >
         <source
           src="/school_projects/city_slang/hero_video.mp4"
           type="video/mp4"
@@ -44,7 +64,7 @@ const glyphSource = (letter: string) => {
         <tbody>
           <tr>
             <th scope="row">FORLØB</th>
-            <td>SEMESTERPROJEKT / CITY SLANG</td>
+            <td>SEMESTERPROJEKT / BYENS STEMMER</td>
           </tr>
           <tr>
             <th scope="row">LAVET AF</th>
@@ -110,11 +130,6 @@ const glyphSource = (letter: string) => {
                 })
               }
             </div>
-            <img
-              class="alphabet-star"
-              src={`${typographyPath}Star.svg`}
-              alt="*"
-            />
             <div
               class="alphabet-line alphabet-line--lowercase"
               aria-label="Små bogstaver"
@@ -153,10 +168,10 @@ const glyphSource = (letter: string) => {
         <div class="copy">
           <h2>Fra City Slang<br />til skrifttype</h2>
           <p>
-            Med udgangspunkt i digtoplæsningen med Søren Ulrik Thomsen den 1.
+            Med udgangspunkt i digtoplæsningen med Søren Ulrich Thomsen den 1.
             december blev jeg inspireret af hans tekster og de visuelle indtryk
-            på skærmen til at undersøge spørgsmålet: Hvornår kalder man noget et
-            hjem?
+            fra fordraget, til at undersøge spørgsmålet: Hvornår kalder man
+            noget et hjem?
           </p>
           <p>
             Et hjem er ikke nødvendigvis begrænset til en fysisk adresse. Det
@@ -247,7 +262,7 @@ const glyphSource = (letter: string) => {
     <section class="calligraphy page-section" aria-label="Kaligrafi">
       <div class="split-layout">
         <div class="copy">
-          <h2>Kaligrafi</h2>
+          <h2>Kalligrafi</h2>
           <p>
             Processen begyndte med blyant og papir, hvor jeg tegnede bogstaverne
             i hånden for at undersøge deres former, bøjninger, seriffer og
@@ -315,14 +330,14 @@ const glyphSource = (letter: string) => {
         }
       </script>
 
-      <!-- 3. Script der bygger træklodsen ind i containeren -->
+      <!-- 3. Script der bygger blueprint-klodsen ind i containeren -->
       <script type="module">
         import * as THREE from "three";
         import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
         const container = document.getElementById("wood-block-3d");
 
-        // Startposition for kameraet (bruges også når den resetter)
+        // Startposition for kameraet
         const INITIAL_CAM_POS = new THREE.Vector3(3.8, 4.8, 5.2);
         const INITIAL_TARGET = new THREE.Vector3(0, 0, 0);
 
@@ -343,8 +358,6 @@ const glyphSource = (letter: string) => {
         });
         renderer.setSize(container.clientWidth, container.clientHeight);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        renderer.shadowMap.enabled = true;
-        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         container.appendChild(renderer.domElement);
 
         // Musestyring + automatisk rotation
@@ -359,14 +372,12 @@ const glyphSource = (letter: string) => {
         let resetTimeout = null;
         let isResetting = false;
 
-        // Når brugeren tager fat i klodsen: stop rotation, afbryd eventuel reset-timer
         controls.addEventListener("start", () => {
           controls.autoRotate = false;
           isResetting = false;
           clearTimeout(resetTimeout);
         });
 
-        // Når brugeren slipper klodsen: start 3 sekunders nedtælling til reset
         controls.addEventListener("end", () => {
           clearTimeout(resetTimeout);
           resetTimeout = setTimeout(() => {
@@ -374,120 +385,131 @@ const glyphSource = (letter: string) => {
           }, 3000);
         });
 
-        // Neutral, naturlig lyssætning der holder træet varmt brunt uden gult/orange skær
-        scene.add(new THREE.AmbientLight(0xffffff, 1.15));
+        // Blueprint-farver (blå streger på gennemsigtig baggrund)
+        const BLUEPRINT_PRIMARY = 0x0066cc; // Kraftig blueprint-blå til hovedkanter
+        const BLUEPRINT_SECONDARY = 0x2997ff; // Lysere teknisk blå til trådgitter & hjælpelinjer
+        const BLUEPRINT_FAINT = 0x60b5ff; // Diskret cyan-blå til målelinjer & gitter
 
-        const keyLight = new THREE.DirectionalLight(0xffffff, 1.55);
-        keyLight.position.set(4, 9, 6);
-        keyLight.castShadow = true;
-        keyLight.shadow.mapSize.set(1024, 1024);
-        scene.add(keyLight);
+        // Materialer til blueprint-skelet
+        const ghostFillMaterial = new THREE.MeshBasicMaterial({
+          color: BLUEPRINT_SECONDARY,
+          transparent: true,
+          opacity: 0.04,
+          depthWrite: false,
+          side: THREE.DoubleSide,
+        });
 
-        const rimLight = new THREE.DirectionalLight(0xf4f6f8, 0.75);
-        rimLight.position.set(-5, 4, -6);
-        scene.add(rimLight);
+        const wireMeshMaterial = new THREE.MeshBasicMaterial({
+          color: BLUEPRINT_SECONDARY,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.16,
+        });
 
-        // Trætekstur med fine, lige og tætte træårer som på referencebilledet
-        function createWoodTextures() {
-          const width = 1024,
-            height = 1024;
-          const colorCanvas = document.createElement("canvas");
-          colorCanvas.width = width;
-          colorCanvas.height = height;
-          const cCtx = colorCanvas.getContext("2d");
+        const primaryLineMaterial = new THREE.LineBasicMaterial({
+          color: BLUEPRINT_PRIMARY,
+          transparent: true,
+          opacity: 0.92,
+        });
 
-          const bumpCanvas = document.createElement("canvas");
-          bumpCanvas.width = width;
-          bumpCanvas.height = height;
-          const bCtx = bumpCanvas.getContext("2d");
+        const letterLineMaterial = new THREE.LineBasicMaterial({
+          color: 0x004c99, // Lidt mørkere blueprint-blå så A'et står knivskarpt
+          transparent: true,
+          opacity: 0.98,
+        });
 
-          // Afdæmpet, neutral lysebrun grundfarve (som på klodsen i referencebilledet)
-          cCtx.fillStyle = "#b5936d";
-          cCtx.fillRect(0, 0, width, height);
+        const guideLineMaterial = new THREE.LineBasicMaterial({
+          color: BLUEPRINT_FAINT,
+          transparent: true,
+          opacity: 0.45,
+        });
 
-          bCtx.fillStyle = "#808080";
-          bCtx.fillRect(0, 0, width, height);
+        // Hovedgruppe til klodsen
+        const blockGroup = new THREE.Group();
+        const w = 2.0,
+          h = 0.72,
+          d = 3.65;
 
-          // Tætte, fine og næsten lige træfibre
-          for (let i = 0; i < 900; i++) {
-            const x = Math.random() * width;
-            const w = Math.random() * 2.5 + 0.4;
-            const alpha = Math.random() * 0.11;
-            const isDark = Math.random() > 0.45;
+        // 1. Selve klodsen som gennemsigtigt blueprint-volumen + trådgitter + skarpe kanter
+        const blockGeo = new THREE.BoxGeometry(w, h, d, 4, 2, 6);
+        blockGroup.add(new THREE.Mesh(blockGeo, ghostFillMaterial));
+        blockGroup.add(new THREE.Mesh(blockGeo, wireMeshMaterial));
 
-            cCtx.strokeStyle = isDark
-              ? `rgba(115, 86, 56, ${alpha})`
-              : `rgba(205, 178, 146, ${alpha})`;
-            cCtx.lineWidth = w;
-            cCtx.beginPath();
-            cCtx.moveTo(x, 0);
-            const drift = (Math.random() - 0.5) * 10;
-            cCtx.bezierCurveTo(
-              x + drift,
-              height * 0.33,
-              x - drift,
-              height * 0.66,
-              x + (Math.random() - 0.5) * 6,
-              height,
-            );
-            cCtx.stroke();
+        const blockEdges = new THREE.EdgesGeometry(
+          new THREE.BoxGeometry(w, h, d),
+        );
+        blockGroup.add(new THREE.LineSegments(blockEdges, primaryLineMaterial));
 
-            bCtx.strokeStyle = isDark
-              ? `rgba(105, 105, 105, ${alpha * 1.3})`
-              : `rgba(150, 150, 150, ${alpha * 1.3})`;
-            bCtx.lineWidth = w;
-            bCtx.beginPath();
-            bCtx.moveTo(x, 0);
-            bCtx.bezierCurveTo(
-              x + drift,
-              height * 0.33,
-              x - drift,
-              height * 0.66,
-              x + (Math.random() - 0.5) * 6,
-              height,
-            );
-            bCtx.stroke();
-          }
+        // 2. Tekniske arkitekt-hjælpelinjer & målelinjer (som på blueprint-tegningen)
+        const guidePoints = [];
+        const ext = 0.45; // Forlængelse af hjørnelinjer (CAD-overshoot)
+        const hw = w / 2,
+          hh = h / 2,
+          hd = d / 2;
 
-          const map = new THREE.CanvasTexture(colorCanvas);
-          const bumpMap = new THREE.CanvasTexture(bumpCanvas);
-          map.colorSpace = THREE.SRGBColorSpace;
-          map.wrapS = map.wrapT = THREE.RepeatWrapping;
-          bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
-          return { map, bumpMap };
+        // Forlængede hjørnelinjer i bunden og toppen
+        [
+          [-hw, -hd],
+          [hw, -hd],
+          [-hw, hd],
+          [hw, hd],
+        ].forEach(([x, z]) => {
+          // Lodrette forlængelser op og ned
+          guidePoints.push(
+            new THREE.Vector3(x, -hh - ext * 0.6, z),
+            new THREE.Vector3(x, hh + ext * 0.8, z),
+          );
+          // Vandrette CAD-kryds i bunden
+          guidePoints.push(
+            new THREE.Vector3(x - Math.sign(x) * ext, -hh, z),
+            new THREE.Vector3(x + Math.sign(x) * ext, -hh, z),
+          );
+          guidePoints.push(
+            new THREE.Vector3(x, -hh, z - Math.sign(z) * ext),
+            new THREE.Vector3(x, -hh, z + Math.sign(z) * ext),
+          );
+        });
+
+        // Målelinje langs langsiden og kortsiden
+        const dimOffset = 0.35;
+        guidePoints.push(
+          new THREE.Vector3(hw + dimOffset, -hh, -hd),
+          new THREE.Vector3(hw + dimOffset, -hh, hd),
+          new THREE.Vector3(hw + dimOffset - 0.08, -hh, -hd),
+          new THREE.Vector3(hw + dimOffset + 0.08, -hh, -hd),
+          new THREE.Vector3(hw + dimOffset - 0.08, -hh, hd),
+          new THREE.Vector3(hw + dimOffset + 0.08, -hh, hd),
+
+          new THREE.Vector3(-hw, -hh, hd + dimOffset),
+          new THREE.Vector3(hw, -hh, hd + dimOffset),
+          new THREE.Vector3(-hw, -hh, hd + dimOffset - 0.08),
+          new THREE.Vector3(-hw, -hh, hd + dimOffset + 0.08),
+          new THREE.Vector3(hw, -hh, hd + dimOffset - 0.08),
+          new THREE.Vector3(hw, -hh, hd + dimOffset + 0.08),
+        );
+
+        // Teknisk bundgitter (blueprint-plan under klodsen)
+        const gridStepsX = 6,
+          gridStepsZ = 10;
+        for (let i = 0; i <= gridStepsX; i++) {
+          const gx = -hw + (w / gridStepsX) * i;
+          guidePoints.push(
+            new THREE.Vector3(gx, -hh, -hd),
+            new THREE.Vector3(gx, -hh, hd),
+          );
+        }
+        for (let j = 0; j <= gridStepsZ; j++) {
+          const gz = -hd + (d / gridStepsZ) * j;
+          guidePoints.push(
+            new THREE.Vector3(-hw, -hh, gz),
+            new THREE.Vector3(hw, -hh, gz),
+          );
         }
 
-        const { map, bumpMap } = createWoodTextures();
+        const guideGeo = new THREE.BufferGeometry().setFromPoints(guidePoints);
+        blockGroup.add(new THREE.LineSegments(guideGeo, guideLineMaterial));
 
-        // 1. Lysebrunt træmateriale til selve klodsen
-        const woodMaterial = new THREE.MeshStandardMaterial({
-          map: map,
-          bumpMap: bumpMap,
-          bumpScale: 0.008,
-          roughness: 0.76,
-          metalness: 0.02,
-        });
-
-        // 2. Varmt mellembrunt træmateriale til bogstavet A (top og sider)
-        const darkerLetterMaterial = new THREE.MeshStandardMaterial({
-          map: map,
-          bumpMap: bumpMap,
-          bumpScale: 0.008,
-          color: 0xc2a88e, // Giver den præcise mellembrune kontrast mellem klodsen og A'et
-          roughness: 0.7,
-          metalness: 0.02,
-        });
-
-        // Træklods + bogstavet "A"
-        const blockGroup = new THREE.Group();
-        const blockHeight = 0.72;
-
-        const blockGeo = new THREE.BoxGeometry(2.0, blockHeight, 3.65);
-        const blockMesh = new THREE.Mesh(blockGeo, woodMaterial);
-        blockMesh.castShadow = true;
-        blockMesh.receiveShadow = true;
-        blockGroup.add(blockMesh);
-
+        // 3. Bogstavet "A" som 3D blueprint-skelet
         const aShape = new THREE.Shape();
         aShape.moveTo(-0.86, -1.68);
         aShape.lineTo(-0.34, -1.68);
@@ -517,20 +539,49 @@ const glyphSource = (letter: string) => {
         aShape.holes.push(counterHole);
 
         const letterGeo = new THREE.ExtrudeGeometry(aShape, {
-          depth: 0.15,
+          depth: 0.16,
           bevelEnabled: true,
-          bevelThickness: 0.012,
-          bevelSize: 0.01,
-          bevelSegments: 3,
+          bevelThickness: 0.01,
+          bevelSize: 0.008,
+          bevelSegments: 2,
+          curveSegments: 10,
         });
         letterGeo.rotateX(-Math.PI / 2);
 
-        const letterMesh = new THREE.Mesh(letterGeo, darkerLetterMaterial);
-        letterMesh.position.y = blockHeight / 2;
-        letterMesh.castShadow = true;
-        letterMesh.receiveShadow = true;
-        blockGroup.add(letterMesh);
+        const letterGroup = new THREE.Group();
+        letterGroup.position.y = hh;
 
+        // Indre triangulering / skelet på bogstavet (giver den komplekse CAD-trådstruktur)
+        const letterWire = new THREE.Mesh(
+          letterGeo,
+          new THREE.MeshBasicMaterial({
+            color: BLUEPRINT_SECONDARY,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.25,
+          }),
+        );
+        letterGroup.add(letterWire);
+
+        // Svag blå toning på bogstavets flader
+        const letterFill = new THREE.Mesh(
+          letterGeo,
+          new THREE.MeshBasicMaterial({
+            color: BLUEPRINT_PRIMARY,
+            transparent: true,
+            opacity: 0.08,
+            depthWrite: false,
+          }),
+        );
+        letterGroup.add(letterFill);
+
+        // Skarpe blueprint-konturer omkring hele A'et
+        const letterEdges = new THREE.EdgesGeometry(letterGeo, 15);
+        letterGroup.add(
+          new THREE.LineSegments(letterEdges, letterLineMaterial),
+        );
+
+        blockGroup.add(letterGroup);
         scene.add(blockGroup);
 
         // Skift cursor ved træk
@@ -575,6 +626,105 @@ const glyphSource = (letter: string) => {
       </script>
     </section>
 
+    <section class="letterpress-notes" aria-label="Letterpress-tryk">
+      <div class="letterpress-divider" aria-hidden="true">
+        <span class="letterpress-stars">
+          <img src="/school_projects/city_slang/typography/Star.svg" alt="" />
+          <img src="/school_projects/city_slang/typography/Star.svg" alt="" />
+        </span>
+      </div>
+      <div class="letterpress-copy">
+        <div>
+          <p>
+            Letterpress-klodserne blev fremstillet ved først at laserskære
+            bogstaverne i en 4 mm MDF-plade. Denne blev derefter limet fast på
+            en 1,9 cm tyk MDF-plade, hvorefter bogstaverne blev skåret til og
+            skiveslebet for at opnå en præcis og ensartet finish.
+          </p>
+          <p>
+            Til sidst tog jeg bogstaverne med ind i Letterpress-værkstedet, hvor
+            de blev omdannet til egentlige trykplader, klar til at sætte deres
+            aftryk på papir.
+          </p>
+        </div>
+        <div>
+          <p>
+            I Letterpress-værkstedet trykte jeg både det fulde alfabet i store
+            og små bogstaver samt en række ord, der knytter sig til projektets
+            tematik. Blandt andet “BYDRØM”, “Amager”, “PROVINS” og “MINDE”.
+          </p>
+          <p>
+            På den måde kunne jeg undersøge skrifttypens udtryk i praksis og se,
+            hvordan bogstaverne fungerede, når de blev samlet til ord og fik lov
+            til at sætte deres aftryk på papiret.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="alphabet-print-grid" aria-label="Tryk af alfabetet">
+      <div
+        class="alphabet-print-pair"
+        role="group"
+        aria-label="Store bogstaver"
+        style="border: 1px solid #d0d5da;"
+      >
+        <button class="alphabet-print-image" type="button">
+          <img
+            src="/school_projects/city_slang/slang2.png"
+            alt="Tryk af store bogstaver, venstre del"
+            loading="lazy"
+          />
+        </button>
+        <button class="alphabet-print-image" type="button">
+          <img
+            src="/school_projects/city_slang/slang3.png"
+            alt="Tryk af store bogstaver, højre del"
+            loading="lazy"
+          />
+        </button>
+      </div>
+      <div
+        class="alphabet-print-pair"
+        role="group"
+        aria-label="Små bogstaver"
+        style="border: 1px solid #d0d5da;"
+      >
+        <button class="alphabet-print-image" type="button">
+          <img
+            src="/school_projects/city_slang/slang4.png"
+            alt="Tryk af små bogstaver, venstre del"
+            loading="lazy"
+          />
+        </button>
+        <button class="alphabet-print-image" type="button">
+          <img
+            src="/school_projects/city_slang/slang5.png"
+            alt="Tryk af små bogstaver, højre del"
+            loading="lazy"
+          />
+        </button>
+      </div>
+    </section>
+
+    <dialog
+      class="alphabet-print-lightbox"
+      data-alphabet-print-lightbox
+      aria-label="Forstørret tryk"
+    >
+      <button
+        class="alphabet-print-lightbox-close"
+        data-alphabet-print-lightbox-close
+        type="button"
+        aria-label="Luk billede"
+      >
+        ×
+      </button>
+      <img data-alphabet-print-lightbox-image alt="" />
+    </dialog>
+    <section style="padding: 3rem;"></section>
+    <SectionBreaker />
+
     <section class="writing page-section" aria-label="Skriv her">
       <div class="writing-content">
         <input
@@ -605,25 +755,104 @@ const glyphSource = (letter: string) => {
 </Layout>
 
 <script>
+  const heroSection = document.querySelector<HTMLElement>(
+    ".hero-video-section",
+  );
   const heroVideo = document.querySelector<HTMLVideoElement>(
-    ".hero-video-section video",
+    ".hero-video-typography",
   );
 
-  if (heroVideo) {
+  if (heroSection && heroVideo) {
+    const supportsPointerHover = window.matchMedia(
+      "(hover: hover) and (pointer: fine)",
+    ).matches;
+    let pauseTimeout: number | undefined;
+    let lastPointerMove: { x: number; y: number; time: number } | undefined;
+    let lastScrollPosition = window.scrollY;
+    let lastScrollTime = performance.now();
+
+    const pauseHeroVideo = () => {
+      if (pauseTimeout !== undefined) {
+        window.clearTimeout(pauseTimeout);
+        pauseTimeout = undefined;
+      }
+      lastPointerMove = undefined;
+      heroVideo.playbackRate = 1;
+      heroVideo.pause();
+    };
+
+    const isHeroOnScreen = () => {
+      const bounds = heroSection.getBoundingClientRect();
+      return bounds.bottom > 0 && bounds.top < window.innerHeight;
+    };
+
+    const playHeroVideo = (movementSpeed: number) => {
+      heroVideo.playbackRate = Math.min(3, 1 + movementSpeed * 1.5);
+      if (heroVideo.paused) {
+        if (heroVideo.ended) {
+          heroVideo.currentTime = 0;
+        }
+        void heroVideo.play().catch((error: unknown) => {
+          console.error("Could not play the hero typography video.", error);
+        });
+      }
+
+      if (pauseTimeout !== undefined) {
+        window.clearTimeout(pauseTimeout);
+      }
+      pauseTimeout = window.setTimeout(pauseHeroVideo, 250);
+    };
+
     const heroVideoObserver = new IntersectionObserver(([entry]) => {
       if (!entry) return;
 
-      if (entry.isIntersecting) {
+      if (!entry.isIntersecting) {
+        pauseHeroVideo();
         heroVideo.currentTime = 0;
-        void heroVideo.play().catch((error: unknown) => {
-          console.error("Could not play the hero video.", error);
-        });
-      } else {
-        heroVideo.pause();
       }
     });
 
     heroVideoObserver.observe(heroVideo);
+
+    if (supportsPointerHover) {
+      heroSection.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse" || !isHeroOnScreen()) return;
+
+        let movementSpeed = 0;
+        if (lastPointerMove) {
+          const elapsed = event.timeStamp - lastPointerMove.time;
+          if (elapsed > 0) {
+            const distance = Math.hypot(
+              event.clientX - lastPointerMove.x,
+              event.clientY - lastPointerMove.y,
+            );
+            movementSpeed = distance / elapsed;
+          }
+        }
+        lastPointerMove = {
+          x: event.clientX,
+          y: event.clientY,
+          time: event.timeStamp,
+        };
+        playHeroVideo(movementSpeed);
+      });
+    }
+
+    window.addEventListener(
+      "scroll",
+      (event) => {
+        const now = event.timeStamp;
+        const elapsed = now - lastScrollTime;
+        const distance = Math.abs(window.scrollY - lastScrollPosition);
+        lastScrollPosition = window.scrollY;
+        lastScrollTime = now;
+
+        if (isHeroOnScreen()) {
+          playHeroVideo(elapsed > 0 ? distance / elapsed : 0);
+        }
+      },
+      { passive: true },
+    );
   }
 
   const bookToggle = document.querySelector<HTMLButtonElement>(".book-toggle");
@@ -675,24 +904,76 @@ const glyphSource = (letter: string) => {
     });
   }
 
-  if (bookCover && bookStage) {
+  const attachRandomHoverRotation = (
+    hoverTarget: HTMLElement,
+    transformTarget: HTMLElement,
+    property: string,
+  ) => {
     let lastRotation: number | null = null;
     const rotationOptions = [-2, 1.5, 3.2];
 
-    bookCover.addEventListener("mouseenter", () => {
+    hoverTarget.addEventListener("mouseenter", () => {
       let rotation: number;
       do {
         rotation =
           rotationOptions[Math.floor(Math.random() * rotationOptions.length)];
       } while (rotation === lastRotation);
 
-      bookStage.style.setProperty("--book-hover-rotation", `${rotation}deg`);
+      transformTarget.style.setProperty(property, `${rotation}deg`);
       lastRotation = rotation;
     });
 
-    bookCover.addEventListener("mouseleave", () => {
-      bookStage.style.removeProperty("--book-hover-rotation");
+    hoverTarget.addEventListener("mouseleave", () => {
+      transformTarget.style.removeProperty(property);
     });
+  };
+
+  if (bookCover && bookStage) {
+    attachRandomHoverRotation(bookCover, bookStage, "--book-hover-rotation");
+  }
+
+  const alphabetPrintButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>(".alphabet-print-image"),
+  );
+  const alphabetPrintLightbox = document.querySelector<HTMLDialogElement>(
+    "[data-alphabet-print-lightbox]",
+  );
+  const alphabetPrintLightboxImage = document.querySelector<HTMLImageElement>(
+    "[data-alphabet-print-lightbox-image]",
+  );
+  const alphabetPrintLightboxClose = document.querySelector<HTMLButtonElement>(
+    "[data-alphabet-print-lightbox-close]",
+  );
+
+  if (
+    alphabetPrintButtons.length &&
+    alphabetPrintLightbox &&
+    alphabetPrintLightboxImage &&
+    alphabetPrintLightboxClose
+  ) {
+    alphabetPrintButtons.forEach((button) => {
+      const image = button.querySelector<HTMLImageElement>("img");
+      if (!image) {
+        throw new Error("Alphabet print button is missing its image.");
+      }
+
+      button.addEventListener("click", () => {
+        alphabetPrintLightboxImage.src = image.src;
+        alphabetPrintLightboxImage.alt = image.alt;
+        alphabetPrintLightbox.showModal();
+      });
+    });
+
+    alphabetPrintLightboxClose.addEventListener("click", () => {
+      alphabetPrintLightbox.close();
+    });
+    alphabetPrintLightbox.addEventListener("click", (event) => {
+      if (event.target === alphabetPrintLightbox) {
+        alphabetPrintLightbox.close();
+      }
+    });
+  } else {
+    throw new Error("Alphabet print lightbox is missing required elements.");
   }
 
   const houseNameInput =
@@ -999,13 +1280,17 @@ const glyphSource = (letter: string) => {
     padding: 2rem 8vw;
   }
 
+  .writing.page-section {
+    height: min(800px, 100svh);
+  }
+
   .hero-video-section {
     padding: 0;
   }
 
   .hero-video-section .back-link {
     position: absolute;
-    z-index: 1;
+    z-index: 2;
     top: 4rem;
     left: 2.8vw;
     display: block;
@@ -1024,12 +1309,23 @@ const glyphSource = (letter: string) => {
   }
 
   .hero-video-section video {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
+    transform: scale(0.6);
+  }
+
+  .hero-video-background {
+    z-index: 0;
+    object-fit: cover;
+  }
+
+  .hero-video-typography {
+    z-index: 1;
     object-fit: cover;
     mix-blend-mode: multiply;
-    transform: scale(0.6);
   }
 
   .project-meta {
@@ -1183,14 +1479,14 @@ const glyphSource = (letter: string) => {
   }
 
   .alphabet-line--uppercase {
-    top: 33px;
+    top: 90px;
     left: 450px;
     width: 796px;
     height: 49px;
   }
 
   .alphabet-line--lowercase {
-    top: 227px;
+    top: 177px;
     left: 469px;
     width: 756px;
     height: 69px;
@@ -1229,7 +1525,7 @@ const glyphSource = (letter: string) => {
   .alphabet-letter::after {
     position: absolute;
     inset: 0;
-    background: #e80000;
+    background: #09a9de;
     content: "";
     pointer-events: none;
     -webkit-mask: var(--glyph-mask) center / contain no-repeat;
@@ -1300,14 +1596,6 @@ const glyphSource = (letter: string) => {
     outline-offset: 2px;
   }
 
-  .alphabet-star {
-    position: absolute;
-    top: 145px;
-    left: 837px;
-    width: 20px;
-    height: 19px;
-  }
-
   .intro-layout,
   .split-layout {
     display: grid;
@@ -1337,6 +1625,130 @@ const glyphSource = (letter: string) => {
 
   .project-gallery-column > .copy {
     width: 100%;
+  }
+
+  .alphabet-print-grid {
+    display: grid;
+    width: min(86vw, 1100px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4vw;
+    margin: 0 auto;
+    padding: 0 0 4rem 0;
+  }
+
+  .alphabet-print-pair {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .alphabet-print-image {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+  }
+
+  .alphabet-print-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .alphabet-print-image:focus-visible {
+    outline: 1px solid #080808;
+    outline-offset: 3px;
+  }
+
+  .alphabet-print-lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: rgb(0 0 0 / 80%);
+  }
+
+  .alphabet-print-lightbox::backdrop {
+    background: transparent;
+  }
+
+  .alphabet-print-lightbox > img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+  }
+
+  .alphabet-print-lightbox-close {
+    position: absolute;
+    z-index: 1;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid white;
+    border-radius: 50%;
+    background: transparent;
+    color: white;
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .letterpress-notes {
+    width: min(86vw, 1100px);
+    margin: 0 auto;
+    padding: 1.5rem 0 4rem;
+  }
+
+  .letterpress-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .letterpress-divider::before {
+    height: 2px;
+    flex: 1;
+    background: #080808;
+    content: "";
+  }
+
+  .letterpress-stars {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .letterpress-stars img {
+    display: block;
+    width: 10px;
+    height: 19px;
+  }
+
+  .letterpress-copy {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4vw;
+    margin-top: 2rem;
+  }
+
+  .letterpress-copy p {
+    margin: 0 0 0.9rem;
+    font-size: 14px;
+    line-height: 1.28;
   }
 
   .copy {
@@ -1565,7 +1977,8 @@ const glyphSource = (letter: string) => {
   @media (prefers-reduced-motion: reduce) {
     .book-stage,
     .book-spread,
-    .book-cover {
+    .book-cover,
+    .alphabet-print-image {
       transition-duration: 0.01ms;
     }
   }
@@ -1685,6 +2098,30 @@ const glyphSource = (letter: string) => {
       gap: 4vw;
     }
 
+    .split-layout > .copy {
+      order: 1;
+    }
+
+    .split-layout > .gallery-view {
+      order: 2;
+    }
+
+    .alphabet-print-grid {
+      width: 86vw;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    .letterpress-copy {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .letterpress-copy p {
+      font-size: clamp(0.8rem, 2.4vw, 1rem);
+      line-height: 1.3;
+    }
+
     .intro .copy h2 {
       font-size: clamp(1rem, 4vw, 1.4rem);
     }
@@ -1744,6 +2181,21 @@ const glyphSource = (letter: string) => {
       width: 88vw;
       grid-template-columns: minmax(0, 1fr);
       gap: 1rem;
+    }
+
+    .letterpress-notes {
+      width: 88vw;
+    }
+
+    .alphabet-print-grid {
+      width: 88vw;
+      gap: 1.5rem;
+    }
+
+    .letterpress-copy p {
+      margin-bottom: 0.75rem;
+      font-size: 0.78rem;
+      line-height: 1.25;
     }
 
     .copy h2 {

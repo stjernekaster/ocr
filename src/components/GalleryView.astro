@@ -60,6 +60,7 @@ const mediaPaths = imagePaths.map((path, index) =>
           data-gallery-video-player
           controls
           autoplay
+          muted
           playsinline
           preload="metadata"
           hidden
@@ -352,13 +353,6 @@ const mediaPaths = imagePaths.map((path, index) =>
         lightbox.showModal();
       });
       lightbox.addEventListener("click", () => lightbox.close());
-
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        window.setInterval(() => {
-          if (document.hidden || isTransitioning) return;
-          moveGallery(1);
-        }, 5000);
-      }
     });
 </script>
 
